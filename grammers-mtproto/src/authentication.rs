@@ -271,6 +271,11 @@ pub fn step2(
     res
 }
 
+// codkit:begin CK-rsa-001
+#[path = "../../vibevm-own/rsa/mtproto_auth.rs"]
+mod vibevm_rsa;
+pub use vibevm_rsa::{ServerRsaKey, step2_with_keys};
+// codkit:end CK-rsa-001
 fn do_step2(
     data: Step1,
     response: tl::enums::ResPq,
