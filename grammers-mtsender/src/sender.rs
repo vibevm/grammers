@@ -565,6 +565,11 @@ pub async fn generate_auth_key<T: Transport>(
         next_ping: Instant::now() + PING_DELAY,
     })
 }
+// codkit:begin CK-rsa-003
+#[path = "../../vibevm-own/rsa/mtsender_connect.rs"]
+mod vibevm_rsa;
+pub use vibevm_rsa::{connect_with_keys, generate_auth_key_with_keys};
+// codkit:end CK-rsa-003
 
 /// Helper function to [`Sender::connect`] an encrypted transport with a previous Authorization Key.
 pub async fn connect_with_auth<T: Transport>(
