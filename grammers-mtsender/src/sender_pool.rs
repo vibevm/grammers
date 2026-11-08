@@ -30,6 +30,10 @@ use tracing::{debug, info, warn};
 use crate::configuration::{ConnectionParams, RetryContext};
 use crate::errors::{InvocationError, ReadError};
 use crate::{Sender, ServerAddr, connect, connect_with_auth};
+// codkit:begin CK-rsa-004
+#[path = "../../vibevm-own/rsa/mtsender_pool.rs"]
+mod vibevm_rsa;
+// codkit:end CK-rsa-004
 
 /// How long to wait after warning the user that the updates was dropped.
 const UPDATES_DROPPED_LOG_COOLDOWN: Duration = Duration::from_secs(300);
@@ -446,6 +450,11 @@ impl SenderPoolRunner {
                 query: tl::functions::help::GetConfig {},
             },
         };
+        // codkit:begin CK-rsa-004
+        if let Some(k) = self.connection_params.server_rsa_keys.as_deref() {
+            return vibevm_rsa::go(self, dc_option, transport, addr, init_connection, k).await;
+        }
+        // codkit:end CK-rsa-004
 
         let mut sender = if let Some(auth_key) = dc_option.auth_key {
             connect_with_auth(transport(), addr(), auth_key)
