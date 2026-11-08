@@ -37,4 +37,8 @@ pub use errors::{InvocationError, ReadError, RpcError};
 pub use net::ServerAddr;
 pub use sender::{Sender, connect, connect_with_auth, generate_auth_key};
 pub use sender_pool::{SenderPool, SenderPoolFatHandle, SenderPoolHandle, SenderPoolRunner};
+// codkit:begin CK-rsa-005
+pub use grammers_mtproto::authentication::ServerRsaKey;
+pub use sender::{connect_with_keys, generate_auth_key_with_keys};
+// codkit:end CK-rsa-005
 pub use updates_receiver::UpdatesReceiver;
