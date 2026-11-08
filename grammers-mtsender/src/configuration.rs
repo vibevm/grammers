@@ -68,6 +68,12 @@ pub struct ConnectionParams {
 
     pub transport: Box<TransportFactory>,
 
+    // codkit:begin CK-rsa-002
+    /// Optional custom server RSA public keys for auth-key creation.
+    ///
+    /// When `None`, upstream Telegram built-in keys are used.
+    pub server_rsa_keys: Option<Vec<grammers_mtproto::authentication::ServerRsaKey>>,
+    // codkit:end CK-rsa-002
     #[doc(hidden)]
     pub __non_exhaustive: (),
 }
@@ -153,6 +159,9 @@ impl Default for ConnectionParams {
             #[cfg(feature = "proxy")]
             proxy_url: None,
             retry_policy: Box::new(super::AutoSleep::default()),
+            // codkit:begin CK-rsa-002
+            server_rsa_keys: None,
+            // codkit:end CK-rsa-002
             updates_channel_capacity: NonZeroUsize::new(100).unwrap(),
             transport: Box::new(|| Box::new(transport::Full::new())),
             __non_exhaustive: (),
